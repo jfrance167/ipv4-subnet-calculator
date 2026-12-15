@@ -42,6 +42,15 @@ An input such as `192.0.2.73/24` is normalized to `192.0.2.0/24` with a note. Su
 
 For a `/31`, both addresses are counted as usable under point-to-point semantics. A `/32` contains one host. The broadcast field is the computed range endpoint; `/31` and `/32` do not have an operational subnet broadcast destination. Counts describe address arithmetic, not whether addresses are globally routable or suitable for a particular deployment.
 
+### Point-to-point and single-host examples
+
+| Command | First usable | Last usable | Usable count |
+| --- | --- | --- | --- |
+| `python subnet_calc.py 192.0.2.10/31` | 192.0.2.10 | 192.0.2.11 | 2 |
+| `python subnet_calc.py 192.0.2.10/32` | 192.0.2.10 | 192.0.2.10 | 1 |
+
+The desktop window uses the same calculation. Enter the address and prefix in separate fields.
+
 ## Check
 
 ```text
